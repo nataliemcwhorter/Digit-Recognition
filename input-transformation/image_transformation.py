@@ -35,7 +35,7 @@ def batch_convert_to_bw(input_folder: str, output_folder: str = None, threshold:
             bw_img.save(save_location, format="PNG", icc_profile=None)
 
 
-IMG_DIR = '../monochromatic'
+IMG_DIR = 'monochromatic'
 batch_convert_to_bw("separated-figures", "monochromatic", threshold=False)
 print(os.listdir(IMG_DIR))
 for img in os.listdir(IMG_DIR):
@@ -47,5 +47,5 @@ for img in os.listdir(IMG_DIR):
     print(img_array)
     print(len(img_array[0]))
     data = np.array(img_array)
-    with open('../output.csv', 'ab') as f:
+    with open('output.csv', 'ab') as f:
         np.savetxt(f, data, delimiter=',', fmt='%d')
